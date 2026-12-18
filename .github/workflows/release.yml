@@ -25,7 +25,7 @@ jobs:
       - run: bash packaging/build.sh "${{ matrix.platform }}" "${{ matrix.arch }}"
         env:
           RELEASE_TAG: ${{ github.ref_name }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: client-${{ matrix.platform }}-${{ matrix.arch }}
           path: bin/release/*/OCI-Watch-*.*
