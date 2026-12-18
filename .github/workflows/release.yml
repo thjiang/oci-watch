@@ -1,0 +1,57 @@
+name: Draft release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency: draft-${{ github.ref }}
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+  package:
+    needs: test
+    runs-on: macos-15
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [windows, macos]
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: bash packaging/build.sh "${{ matrix.platform }}" "${{ matrix.arch }}"
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: client-${{ matrix.platform }}-${{ matrix.arch }}
+          path: bin/release/*/OCI-Watch-*.*
+          if-no-files-found: error
+  draft:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: client-*
+          merge-multiple: true
+          path: packages
+      - name: Verify complete set and create draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd "packages/${TAG#v}"
+          files=(OCI-Watch-"${TAG#v}"-macos-{amd64,arm64}.dmg OCI-Watch-"${TAG#v}"-windows-{amd64,arm64}.exe)
+          for f in "${files[@]}"; do test -s "$f"; done
+          sha256sum "${files[@]}" > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          gh release create "$TAG" --verify-tag --draft --title "OCI Watch $TAG" \
+            --generate-notes --notes "东京 A1 预览版。macOS 未公证，Windows 未签名。自动创建可能产生费用，请先核对 SHA256SUMS 和配置。" \
+            "${files[@]}" SHA256SUMS

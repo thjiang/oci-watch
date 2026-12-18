@@ -1,0 +1,19 @@
+{
+  "name": "oci-watch-desktop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && rsbuild build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@rsbuild/core": "2.3.10",
+    "@rsbuild/plugin-react": "2.1.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

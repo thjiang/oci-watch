@@ -32,3 +32,34 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# OCI Watch
+/oci-watch
+/oci-watch.exe
+/config
+*.pem
+*.key
+.env*
+
+*.ndjson
+node_modules/
+/cmd/desktop/frontend/dist/
+/bin/
+/cmd/desktop/resources_windows_amd64.syso
+.DS_Store
+*.syso
+*.log
+*.pending
+*.pub
+*.p12
+*.pfx
+*.crt
+*.der
+*.ppk
+id_rsa*
+id_ed25519*
+.oci/
+.ssh/
+settings.json
+history/
+__pycache__/

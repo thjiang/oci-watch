@@ -1,0 +1,20 @@
+name: Prepare desktop
+description: Install pinned dependencies and build embedded resources
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v6
+      with:
+        go-version-file: go.mod
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 24
+    - uses: pnpm/action-setup@v4
+      with:
+        version: 12.18.0
+    - shell: bash
+      run: |
+        go mod download
+        go mod verify
+        pnpm --dir cmd/desktop/frontend install --frozen-lockfile
+        make frontend icons

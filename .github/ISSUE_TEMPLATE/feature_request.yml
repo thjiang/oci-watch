@@ -1,0 +1,13 @@
+name: 功能建议
+description: 描述使用场景和期望的行为
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 想解决什么问题？请勿填写真实账户信息。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 希望客户端如何处理？

@@ -1,0 +1,43 @@
+{
+  "availabilityDomain": "TEST:AP-TOKYO-1-AD-1",
+  "compartmentId": "test-root",
+  "timeCreated": "2026-01-01T00:00:00.000Z",
+  "shapeAvailabilities": [
+    {
+      "faultDomain": "FAULT-DOMAIN-1",
+      "availabilityStatus": "OUT_OF_HOST_CAPACITY",
+      "availableCount": null,
+      "instanceShape": "VM.Standard.A1.Flex",
+      "instanceShapeConfig": {
+        "baselineOcpuUtilization": null,
+        "memoryInGBs": 12,
+        "nvmes": 0,
+        "ocpus": 2
+      }
+    },
+    {
+      "faultDomain": "FAULT-DOMAIN-2",
+      "availabilityStatus": "OUT_OF_HOST_CAPACITY",
+      "availableCount": null,
+      "instanceShape": "VM.Standard.A1.Flex",
+      "instanceShapeConfig": {
+        "baselineOcpuUtilization": null,
+        "memoryInGBs": 12,
+        "nvmes": 0,
+        "ocpus": 2
+      }
+    },
+    {
+      "faultDomain": "FAULT-DOMAIN-3",
+      "availabilityStatus": "OUT_OF_HOST_CAPACITY",
+      "availableCount": null,
+      "instanceShape": "VM.Standard.A1.Flex",
+      "instanceShapeConfig": {
+        "baselineOcpuUtilization": null,
+        "memoryInGBs": 12,
+        "nvmes": 0,
+        "ocpus": 2
+      }
+    }
+  ]
+}

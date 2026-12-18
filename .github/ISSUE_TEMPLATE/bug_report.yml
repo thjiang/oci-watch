@@ -1,0 +1,18 @@
+name: 故障报告
+description: 请只提供脱敏后的复现信息
+body:
+  - type: markdown
+    attributes:
+      value: 请勿上传配置、密钥、OCID、原始日志或完整截图。安全漏洞请按 SECURITY.md 私下报告。
+  - type: input
+    id: version
+    attributes:
+      label: 客户端版本、系统及 CPU 架构
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤、预期结果与实际现象
+    validations:
+      required: true
