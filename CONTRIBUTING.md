@@ -6,7 +6,7 @@
 
 - 使用模拟服务和虚构数据，确保测试无需访问真实 OCI 账户。
 - 修改自动创建逻辑时，为费用确认、重复提交防护、提交结果不明时的核验和任务取消补充回归测试。
-- 修改 Go 依赖时检查 `go.mod` 和 `go.sum`，修改前端依赖时同步 `cmd/desktop/frontend/pnpm-lock.yaml`。运行 `python3 packaging/notices.py` 重新生成第三方许可声明，并审阅差异。
+- 修改 Go 依赖时检查 `go.mod` 和 `go.sum`，修改前端依赖时同步 `cmd/desktop/frontend/pnpm-lock.yaml`。构建后请在设置中核对第三方许可。
 
 安装依赖后，从仓库根目录按改动范围运行检查。桌面端构建和打包使用 macOS 环境。
 

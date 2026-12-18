@@ -19,4 +19,4 @@ for name, folder in entries:
         raise SystemExit('Missing license: '+name)
     for f in files:
         parts.append(name+' / '+f.name+'\n\n'+f.read_text().strip())
-Path('THIRD_PARTY_NOTICES.txt').write_text('\n\n-------\n\n'.join(parts)+'\n')
+Path('cmd/desktop/frontend/dist/THIRD_PARTY_NOTICES.txt').write_text('\n\n-------\n\n'.join(parts)+'\n')

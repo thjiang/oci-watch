@@ -36,7 +36,8 @@ export function Preferences({ api, info, locked }: { api: Runtime, info: string[
     </fieldset>
     <details onToggle={e => {
       if (e.currentTarget.open && !licenses) fetch('./THIRD_PARTY_NOTICES.txt')
-        .then(r => r.text()).then(setLicenses).catch(() => setLicenses('请查看源码中的 THIRD_PARTY_NOTICES.txt'))
+        .then(r => r.ok ? r.text() : Promise.reject(r.status))
+        .then(setLicenses).catch(() => setLicenses('无法读取第三方许可，请检查安装是否完整。'))
     }}><summary>第三方许可</summary>
       <pre style={{whiteSpace:'pre-wrap',maxHeight:240,overflow:'auto'}}>{licenses}</pre>
     </details>

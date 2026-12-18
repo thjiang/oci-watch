@@ -25,6 +25,5 @@ jobs:
           node --test *.test.mjs
       - name: Check generated files and production dependencies
         run: |
-          python3 packaging/notices.py
           git diff --exit-code
           pnpm --dir cmd/desktop/frontend audit --prod --audit-level high

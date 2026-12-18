@@ -3,7 +3,7 @@
 frontend:
 	go generate ./internal/bridge
 	pnpm --dir cmd/desktop/frontend run build
-	cp THIRD_PARTY_NOTICES.txt cmd/desktop/frontend/dist/
+	python3 packaging/notices.py
 
 APP := bin/OCI Watch.app
 icons:

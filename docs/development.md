@@ -15,7 +15,7 @@ python3 packaging/audit.py
 make release
 ```
 
-前端构建包含 TypeScript 检查。开发版用 `make desktop`。升级依赖后运行 `python3 packaging/notices.py` 并审阅许可差异。扫描脚本检查 Git 候选文件和构建中的可执行文件，不能代替人工复核或历史扫描。
+前端构建包含 TypeScript 检查。开发版用 `make desktop`。构建时自动将第三方许可写入前端的 `dist/` 目录。扫描脚本检查 Git 候选文件和构建中的可执行文件，不能代替人工复核或历史扫描。
 
 ## 创建发布草稿
 

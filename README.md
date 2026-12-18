@@ -1,22 +1,56 @@
 # OCI Watch
 
-[下载桌面版](https://github.com/thjiang/oci-watch/releases) · [安装与校验](docs/installation.md) · [English](README.en.md) · [更新记录](CHANGELOG.md)
+[English](README.en.md) · [下载桌面版](https://github.com/thjiang/oci-watch/releases) · [更新日志](CHANGELOG.md) · [常见问题](docs/troubleshooting.md)
 
-OCI Watch 定期查询 Oracle Cloud 东京区域的 Ampere A1 容量，在桌面显示最近 60 轮结果。可选保存本地历史，支持暂停、恢复和代理设置。首版仅监控东京 AD-1 的 VM.Standard.A1.Flex，固定 2 OCPU、12 GB 内存，一次运行一个任务。
+OCI Watch 是一款适用于 macOS 和 Windows 的桌面工具，用来监控 Oracle Cloud（OCI）东京区的 Ampere A1 实例容量并自动创建实例。
 
-**默认只读。** 有容量不代表有配额或符合免费条件。启用自动创建并确认费用后，客户端可以在无人值守时提交真实的云资源创建请求。
+目前支持东京 **`ap-tokyo-1` 的 AD-1**，实例规格为 `VM.Standard.A1.Flex`（2 OCPU、12 GB 内存）。
 
-## 第一次使用
+![OCI Watch 在 macOS 上的实时监控界面，显示东京 AD-1 最近 60 轮容量查询和运行日志](docs/screenshots/monitor.png)
 
-1. 从 Releases 下载与你的[操作系统和芯片](docs/installation.md)匹配的 DMG 或 EXE，核对 SHA256SUMS。预览版没有 Apple 公证或 Windows 代码签名。
-2. 按[配置说明](docs/configuration.md)准备 OCI API 配置和私钥。首次启动时，在设置中导入配置。只读模式无需 SSH 公钥。
-3. 保持「自动创建 October」关闭，启动监控。若查询失败，请先看[故障排查](docs/troubleshooting.md)。
-4. 如需创建实例，请完整阅读[自动创建与费用](docs/auto-create.md)，检查账户、镜像、公网访问和磁盘参数，再决定是否授权。
+「实时监控」按时间排列最近 60 轮查询，最右边是最新结果。灰色表示暂无资源，红色表示查询失败。遇到超时，程序会继续下一轮查询。可以在运行日志里查看耗时和重试次数，也可以开启本地历史记录，方便日后回看。
 
-设置中的「检查更新」会向 GitHub 查询最新正式版。下载在浏览器中进行，客户端不会自动安装。程序在本机读取 OCI 凭证，问题反馈请遵循[安全说明](SECURITY.md)。
+## 下载安装
 
-## 参与项目
+从 [GitHub Releases](https://github.com/thjiang/oci-watch/releases) 下载对应的安装包和同一版本的 `SHA256SUMS`。打开前请按[安装指南](docs/installation.md)校验文件。
 
-[本地构建和发布](docs/development.md) · [CLI 和开发阶段记录](docs/phases/README.md) · [贡献指南](CONTRIBUTING.md) · [第三方许可](THIRD_PARTY_NOTICES.txt)
+| 系统 | 处理器 | 安装方式 |
+| --- | --- | --- |
+| macOS 13 及以上 | Apple 芯片 - arm64，Intel 芯片 - amd64 | 打开 DMG，将 OCI Watch 拖到「应用程序」 |
+| Windows | Intel 或 AMD 选 amd64，ARM 设备选 arm64 | 直接运行 EXE，需安装 WebView2 Runtime |
 
-历史记录反映各阶段的实现，当前安装与配置以本页链接的用户指南为准。项目授权以仓库根目录的 LICENSE 为准。
+## 开始监控
+
+1. **准备 OCI 配置。** 将[配置示例](config.example/config)复制到个人目录，填写 `[DEFAULT]` 下的用户 OCID、租户 OCID、API 公钥指纹和私钥的绝对路径。已有 `~/.oci/config` 的用户请参阅[账户配置](docs/configuration.md)。
+2. **导入配置。** 打开「设置」→「导入 OCI 配置」，选择上一步的配置文件。程序只保存私钥路径，请保留原文件。
+3. **启动只读监控。** 保持「自动创建」关闭，在「实时监控」中启动任务。首次查询可以验证凭证和权限。只读监控无需 SSH 公钥。
+
+在 macOS 上，关闭窗口后监控仍会继续。要完全退出，请使用菜单栏中的 OCI 菜单选择退出应用。
+
+## 自动创建实例
+
+默认情况下，OCI Watch 只查询容量。**查到可用容量，不代表账户有足够的配额，也不代表实例免费。**
+
+开启「自动创建」并确认费用后，程序会在预检通过且容量可用时尝试创建一台实例。默认配置包含公网 IPv4 和 IPv6，以及 200 GB 启动卷。启用前请阅读[自动创建与费用](docs/auto-create.md)，核对磁盘性能、网络设置和 SSH 公钥。
+
+如果创建请求超时，请先到 OCI 控制台检查实例和启动卷，再决定是否重试。
+
+## 开发与贡献
+
+在 Apple 芯片的 Mac 上构建桌面版需要 Xcode 命令行工具、[go.mod](go.mod) 指定的 Go 版本、Node.js 24、pnpm 12.18.0 和 Python 3。
+
+```sh
+go mod download
+pnpm --dir cmd/desktop/frontend install --frozen-lockfile
+make desktop
+```
+
+构建产物位于 `bin/OCI Watch.app`。测试和打包命令见[开发指南](docs/development.md)。
+
+欢迎按[贡献指南](CONTRIBUTING.md)提交问题或改动。报告安全问题请参阅[安全说明](SECURITY.md)。
+
+[CLI 与早期开发记录](docs/phases/README.md)
+
+## 许可证
+
+本项目采用 [Apache License 2.0](LICENSE)。
