@@ -62,4 +62,5 @@ id_ed25519*
 .ssh/
 settings.json
 history/
+!internal/history/
 __pycache__/
