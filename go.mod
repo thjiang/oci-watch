@@ -3,12 +3,13 @@ module oci-watch
 go 1.27.5
 
 require (
-	github.com/oracle/oci-go-sdk/v65 v65.134.0
+	github.com/oracle/oci-go-sdk/v65 v65.134.1
 	github.com/wailsapp/wails/v3 v3.1.0
 	golang.org/x/crypto v0.57.0
 )
 
 require (
+	git.sr.ht/~jackmordaunt/go-toast/v2 v2.0.3 // indirect
 	github.com/coder/websocket v1.8.14 // indirect
 	github.com/ebitengine/purego v0.11.1 // indirect
 	github.com/go-ole/go-ole v1.3.0 // indirect
